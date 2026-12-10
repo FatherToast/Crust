@@ -77,7 +77,7 @@ public final class CrustClientWork {
     
     /** Sent by clients that request a simple task to be executed by the server. */
     public static void handleSimpleRequest( S2CSimpleRequest message ) {
-        S2CSimpleRequest.Type type = message.type();
+        final S2CSimpleRequest.Type type = message.type();
         
         switch( type ) {
             case NULL -> Crust.LOG.warn( "Received {} packet from server with NULL request. This is likely an error!",

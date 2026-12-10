@@ -86,10 +86,10 @@ public final class CrustForgeEvents {
                     NEED_CRUST_MODE_UPDATE.clear();
                 }
             }
+            // Send navigation path debug packets periodically, if enabled
             if( pathfinderUpdateCounter++ >= CrustConfig.UTILITIES.OPTIONAL_DATA_SHARING.pathfinderDataInterval.get() ) {
                 pathfinderUpdateCounter = 0;
-                // Send navigation path debug packets once a second, if enabled.
-                // Don't bother calculating if nobody is asking for the data anyway!
+                // Don't bother calculating if nobody is asking for the data!
                 if( !CrustConfig.UTILITIES.OPTIONAL_DATA_SHARING.pathfinderData.get()
                         || event.getServer().getPlayerList().getPlayers().isEmpty()
                         || PATHFINDER_DATA_RECEIVERS.isEmpty() ) {

@@ -35,9 +35,9 @@ public final class RenderEvents {
             final PoseStack poseStack = event.getPoseStack();
             final Vec3 cameraPos = event.getCamera().getPosition();
             poseStack.pushPose();
+            
             // Only move relative to camera position
             poseStack.translate( -cameraPos.x(), -cameraPos.y(), -cameraPos.z() );
-            
             shapes.forEach( ( shape ) -> DebugShapeRenderManager.renderShape( shape, pos, event ) );
             
             poseStack.popPose();
