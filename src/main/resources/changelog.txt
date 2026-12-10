@@ -33,6 +33,7 @@
     - Fully implemented BlockStateField.
     - Added new render preview widget.
     - Added new sound player widget.
+    - NumberKey now provides getMin() and getMax() methods for accessing the key's min and max values, if they exist.
     - Implemented Deadly World's config-driven level generation value providers, plus a couple more:
         - Floats: config_constant, config_uniform, config_triangle.
         - Ints: config_constant, config_uniform, config_biased_to_bottom, config_count, config_triangle.

@@ -20,7 +20,7 @@ import java.util.function.Function;
  * {@code byte}, {@code double}, {@code float}, {@code int}, {@code long}, and {@code short}.
  */
 @SuppressWarnings( "unused" )
-public class NumberKey<T extends Number> extends FuzzyKey<T> {
+public abstract class NumberKey<T extends Number> extends FuzzyKey<T> {
     
     
     /** @return A parser appropriate for bytes, optionally with a value codec. */
@@ -175,6 +175,32 @@ public class NumberKey<T extends Number> extends FuzzyKey<T> {
         this.op = op;
     }
     
+    /** @return This fuzzy key's string definition. This must uniquely describe the match conditions. */
+    @Override
+    public String keyString() {
+        return op.getIdentifier() + value.toString();
+    }
+    
+    /** @return True if this key matches the target. */
+    @Override
+    public boolean matches( T target ) {
+        return Objects.equals( value, target );
+    }
+    
+    /**
+     * @return This key's min value.
+     * <br>
+     * Note that not all implementations support having a min value.
+     */
+    public abstract T getMin();
+    
+    /**
+     * @return This key's max value.
+     * <br>
+     * Note that not all implementations support having a max value.
+     */
+    public abstract T getMax();
+    
     /**
      * A key that matches only an exact value.
      */
@@ -188,6 +214,18 @@ public class NumberKey<T extends Number> extends FuzzyKey<T> {
         @Override
         @Nullable // IReverseKey
         public T asValue() {
+            return value;
+        }
+        
+        /** @return This key's min value. */
+        @Override
+        public T getMin() {
+            return value;
+        }
+        
+        /** @return This key's max value. */
+        @Override
+        public T getMax() {
             return value;
         }
     }
@@ -220,6 +258,18 @@ public class NumberKey<T extends Number> extends FuzzyKey<T> {
         public T nextValue( RandomSource random ) {
             return value;
         }
+        
+        /** @return This key's min value. */
+        @Override
+        public T getMin() {
+            return value;
+        }
+        
+        /** @return This key's max value. */
+        @Override
+        public T getMax() {
+            return value;
+        }
     }
     
     /**
@@ -250,6 +300,26 @@ public class NumberKey<T extends Number> extends FuzzyKey<T> {
         public T nextValue( RandomSource random ) {
             return value;
         }
+        
+        /** @return This key's min value. */
+        @Override
+        public T getMin() {
+            return value;
+        }
+        
+        /** @return This key's max value. */
+        @SuppressWarnings( "unchecked" )
+        @Override
+        public T getMax() {
+            return switch( type ) {
+                case BYTE -> (T) Byte.valueOf( Byte.MAX_VALUE );
+                case SHORT -> (T) Short.valueOf( Short.MAX_VALUE );
+                case INT -> (T) Integer.valueOf( Integer.MAX_VALUE );
+                case LONG -> (T) Long.valueOf( Long.MAX_VALUE );
+                case FLOAT -> (T) Float.valueOf( Float.MAX_VALUE );
+                case DOUBLE -> (T) Double.valueOf( Double.MAX_VALUE );
+            };
+        }
     }
     
     /**
@@ -278,6 +348,26 @@ public class NumberKey<T extends Number> extends FuzzyKey<T> {
         @Nullable
         @Override // IRandomKey
         public T nextValue( RandomSource random ) {
+            return value;
+        }
+        
+        /** @return This key's min value. */
+        @SuppressWarnings( "unchecked" )
+        @Override
+        public T getMin() {
+            return switch( type ) {
+                case BYTE -> (T) Byte.valueOf( Byte.MIN_VALUE );
+                case SHORT -> (T) Short.valueOf( Short.MIN_VALUE );
+                case INT -> (T) Integer.valueOf( Integer.MIN_VALUE );
+                case LONG -> (T) Long.valueOf( Long.MIN_VALUE );
+                case FLOAT -> (T) Float.valueOf( Float.MIN_VALUE );
+                case DOUBLE -> (T) Double.valueOf( Double.MIN_VALUE );
+            };
+        }
+        
+        /** @return This key's max value. */
+        @Override
+        public T getMax() {
             return value;
         }
     }
@@ -310,6 +400,26 @@ public class NumberKey<T extends Number> extends FuzzyKey<T> {
         public T nextValue( RandomSource random ) {
             return value;
         }
+        
+        /** @return This key's min value. */
+        @Override
+        public T getMin() {
+            return value;
+        }
+        
+        /** @return This key's max value. */
+        @SuppressWarnings( "unchecked" )
+        @Override
+        public T getMax() {
+            return switch( type ) {
+                case BYTE -> (T) Byte.valueOf( Byte.MAX_VALUE );
+                case SHORT -> (T) Short.valueOf( Short.MAX_VALUE );
+                case INT -> (T) Integer.valueOf( Integer.MAX_VALUE );
+                case LONG -> (T) Long.valueOf( Long.MAX_VALUE );
+                case FLOAT -> (T) Float.valueOf( Float.MAX_VALUE );
+                case DOUBLE -> (T) Double.valueOf( Double.MAX_VALUE );
+            };
+        }
     }
     
     /**
@@ -340,6 +450,26 @@ public class NumberKey<T extends Number> extends FuzzyKey<T> {
         public T nextValue( RandomSource random ) {
             return value;
         }
+        
+        /** @return This key's min value. */
+        @SuppressWarnings( "unchecked" )
+        @Override
+        public T getMin() {
+            return switch( type ) {
+                case BYTE -> (T) Byte.valueOf( Byte.MIN_VALUE );
+                case SHORT -> (T) Short.valueOf( Short.MIN_VALUE );
+                case INT -> (T) Integer.valueOf( Integer.MIN_VALUE );
+                case LONG -> (T) Long.valueOf( Long.MIN_VALUE );
+                case FLOAT -> (T) Float.valueOf( Float.MIN_VALUE );
+                case DOUBLE -> (T) Double.valueOf( Double.MIN_VALUE );
+            };
+        }
+        
+        /** @return This key's max value. */
+        @Override
+        public T getMax() {
+            return value;
+        }
     }
     
     /**
@@ -368,6 +498,18 @@ public class NumberKey<T extends Number> extends FuzzyKey<T> {
         @Nullable
         @Override // IRandomKey
         public T nextValue( RandomSource random ) {
+            return value;
+        }
+        
+        /** @return This key's min value. */
+        @Override
+        public T getMin() {
+            return value;
+        }
+        
+        /** @return This key's max value. */
+        @Override
+        public T getMax() {
             return value;
         }
     }
@@ -441,18 +583,18 @@ public class NumberKey<T extends Number> extends FuzzyKey<T> {
         public Iterator<T> getValueIterator() {
             return new RangedNumberIterator<>( type, value, maxValue );
         }
-    }
-    
-    /** @return This fuzzy key's string definition. This must uniquely describe the match conditions. */
-    @Override
-    public String keyString() {
-        return op.getIdentifier() + value.toString();
-    }
-    
-    /** @return True if this key matches the target. */
-    @Override
-    public boolean matches( T target ) {
-        return Objects.equals( value, target );
+        
+        /** @return This key's min value. */
+        @Override
+        public T getMin() {
+            return value;
+        }
+        
+        /** @return This key's max value. */
+        @Override
+        public T getMax() {
+            return maxValue;
+        }
     }
     
     
