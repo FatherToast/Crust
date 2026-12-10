@@ -175,6 +175,18 @@ public abstract class BlockStateKey<K extends RegObjKey<Block>> extends FuzzyKey
         return regObjKey.matches( target.getBlock() ) && stateProps.matches( target );
     }
     
+    /** @return This key's registry object key that holds its block. This is null for "props only" keys. */
+    @SuppressWarnings( "unchecked" )
+    @Nullable
+    public IRandomKey<Block> getRegObjKey() {
+        return (IRandomKey<Block>) regObjKey;
+    }
+    
+    /** @return This key's block state properties. Should never be null, but can be {@link BlockStatePropertyMap#EMPTY}. */
+    public BlockStatePropertyMap getProps() {
+        return stateProps;
+    }
+    
     
     /**
      * A key that matches any block with appropriate block state properties.
@@ -247,7 +259,7 @@ public abstract class BlockStateKey<K extends RegObjKey<Block>> extends FuzzyKey
     
     // ---- Parser Implementation ---- //
     
-    private record Parser( ) implements IFuzzyKeyParser<BlockState> {
+    private record Parser() implements IFuzzyKeyParser<BlockState> {
         
         /** @return The key parser's type name (e.g., "Fuzzy"). */
         @Override
